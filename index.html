@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/styles/fonts.css">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+
+      /* La página anterior se desvanece */
+      ::view-transition-old(root) {
+        animation: salir 1s ease-in both;
+      }
+
+      /* La nueva página aparece acercándose */
+      ::view-transition-new(root) {
+        animation: entrar 1s ease-out both;
+      }
+
+      @keyframes salir {
+        to {
+          opacity: 0;
+        }
+      }
+
+      @keyframes entrar {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="key-book">
+      <div class="book-section">
+        <p>Con el corazón lleno de ilusión, comienza uno de los capítulos más especiales de mi vida.</p>
+        <div class="book">
+          <div class="book-cover__page"></div>
+          <div class="book-cover">
+            <img src="assets/images/decorations/book.png" alt="book">
+            <div class="book-cover__presentation">
+              <p class="font-amoresa">Dixie Lairet</p>
+              <p class="font-tan-pearl">XV AÑOS</p>
+              <button type="button" onclick="window.location.href='invitation.html'">Clic aquí</button>
+            </div>
+          </div>
+
+          <div class="key-section">
+            <img src="assets/images/decorations/key.png" alt="key">
+            <div class="key-content">
+              <p>Reservado para:</p>
+              <p>1 persona</p>
+              <p class="font-amoresa">Especial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="key-book__background">
+        <img src="assets/images/backgrounds/floral-arch-right.png" alt="arch-right" srcset="">
+        <div class="blur"></div>
+      </div>
+    </div>
+  </body>
+
+</html>

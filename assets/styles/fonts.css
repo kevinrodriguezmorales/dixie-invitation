@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Inria Serif";
+  src: url("../fonts/fC1lPYxPY3rXxEndZJAzN0SpfSzNr0Ck.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inria Serif Italic";
+  src: url("../fonts/fC1nPYxPY3rXxEndZJAzN3Sudy3vqlCkcmU.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amoresa";
+  src: url("../fonts/kSIwPaewroxZEMhfLYIF9ufSpA.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tan Pearl";
+  src: url("../fonts/RGMt5vPhnt6a6fG3Rbt8lcmxBd4.otf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Inria Serif", sans-serif;
+}
+
+.font-inria-italic {
+  font-family: "Inria Serif Italic", sans-serif;
+}
+
+.font-amoresa {
+  font-family: "Amoresa", sans-serif;
+}
+
+.font-tan-pearl {
+  font-family: "Tan Pearl", sans-serif;
+}

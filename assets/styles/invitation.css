@@ -1,0 +1,584 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* Duración del desvanecimiento */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1s;
+}
+
+.main-background {
+  min-height: 100vh;
+  height: 100vh;
+  position: fixed;
+  inset: 0;
+}
+
+.main-background__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 700ms ease-out;
+}
+
+.main-background>img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+}
+
+.main-background__blur {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 9000px rgba(150, 117, 206, .95);
+  filter: blur(150px);
+  background: inherit;
+}
+
+.main-background__navigation {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, white 50%, white 100%);
+
+  opacity: var(--opacidad-blanco, 0);
+
+  transition: opacity 300ms ease-out;
+}
+
+.main-background__lights-bottom,
+.main-background__lights-top,
+.main-background__lights-bottom img,
+.main-background__lights-top img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.main-background__lights-bottom img,
+.main-background__lights-top img {
+  object-fit: cover;
+  left: 0;
+  bottom: 0;
+}
+
+.main-background__lights-top img {
+  transform: rotateY(180deg)
+}
+
+.main-background__lights-bottom img:first-child,
+.main-background__lights-top img:first-child {
+  transform: scale(1.1);
+}
+
+.main-background__lights-top {
+  transform: rotateX(180deg);
+}
+
+.main-background__butterflies {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.main-background__butterflies img {
+  position: absolute;
+}
+
+.main-background__butterflies img:first-child {
+  top: 5%;
+  right: 2%;
+  width: 80px;
+}
+
+.main-background__butterflies img:nth-child(2) {
+  width: 88px;
+  left: 5%;
+  top: 14%;
+  transform: rotateY(180deg)
+}
+
+.main-background__butterflies img:nth-child(3) {
+  width: 64px;
+  left: 39%;
+  top: 73%;
+}
+
+.main-background__butterflies img:nth-child(4) {
+  width: 70px;
+  right: 3%;
+  top: 77%;
+}
+
+.main-background__butterflies img:nth-child(5) {
+  width: 64px;
+  left: -2%;
+  top: 93%;
+  transform: rotateY(180deg)
+}
+
+.main {
+  height: 100vh;
+}
+
+.main-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18%;
+}
+
+.main-photo img {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.main-photo__presentation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: end;
+  justify-content: center;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.main-photo__presentation p:first-child {
+  font-size: 40px;
+  line-height: 1em;
+  color: white;
+}
+
+.main-photo__presentation p:nth-child(2) {
+  font-size: 20px;
+  line-height: 1.5em;
+  color: #460074;
+}
+
+.main-photo__butterfly {
+  position: absolute;
+  width: 21%;
+  top: 6%;
+  right: 0%;
+}
+
+/* invitation */
+
+.invitation {
+  max-width: 488px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.invitation-message__content {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  text-align: center;
+  width: 55%;
+  height: fit-content;
+}
+
+.invitation-message__content p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.25em;
+}
+
+.invitation-message__content .font-amoresa {
+  font-size: 15px;
+  line-height: 2em;
+}
+
+.invitation-date {
+  padding: 95px 0;
+  background-image: url(../images/decorations/watercolor.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+
+  text-align: center;
+}
+
+.invitation-date__upper {
+  margin-bottom: 28px;
+}
+
+.invitation-date__upper span {
+  margin-bottom: 8px;
+  display: block;
+  font-size: 16px;
+  line-height: 1.25em;
+}
+
+.invitation-date__number {
+  width: fit-content;
+  margin: auto;
+}
+
+.invitation-date__number span {
+  font-size: 77px;
+  line-height: 0.95em;
+}
+
+.invitation-date__number img {
+  position: absolute;
+
+}
+
+.invitation-date__number-butterfly {
+  max-width: 38px;
+  left: 85%;
+  top: -18%;
+}
+
+.invitation-date__number-glimmers {
+  width: 150%;
+  inset: 0 50% 0 -20%;
+}
+
+.invitation-date__month span {
+  font-size: 24px;
+  line-height: 2em;
+}
+
+.invitation-date__message {
+  margin: 0 auto 28px;
+  width: 50%;
+  text-align: center;
+}
+
+.invitation-date__call {
+  font-size: 40px;
+  line-height: 1.25em;
+}
+
+/* hour - place */
+
+.hour-place {
+  padding: 28px 0;
+  background-image: url("../images/backgrounds/floral-arch-right.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hour-place__container {
+  background-image: url("../images/cards/hour-place.png");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  max-width: 327px;
+  width: 90%;
+  padding: 126px 0;
+  margin: 0 auto;
+}
+
+.hour-place__content {
+  width: 100%;
+  text-align: center;
+}
+
+.hour-place__content span {
+  text-align: center;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hour-place__content span:first-child {
+  font-size: 24px;
+  line-height: 1em;
+  color: #7E57C2;
+}
+
+.hour-place__content button {
+  margin: 16px auto;
+  padding: 4px 8px;
+  background-color: #D0C4E8;
+  border-radius: 4px;
+}
+
+/* Itinerary */
+
+.itinerary {
+  background-color: #7E57C2;
+  padding: 48px 0;
+  color: white;
+}
+
+.itinerary-content {
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 312px;
+}
+
+.itinerary-content h3 {
+  font-size: 24px;
+  line-height: 1em;
+  margin-bottom: 24px;
+  font-weight: normal;
+}
+
+.itinerary-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.itinerary-list__icon {
+  flex: 0 0 64px;
+  max-width: 64px;
+  margin-right: 12px;
+}
+
+.itinerary-list__icon img {
+  width: 100%;
+}
+
+.itinerary-list__hour,
+.itinerary-list__detail {
+  font-size: 16px;
+  line-height: 1.25em;
+}
+
+.itinerary-list__hour {
+  width: fit-content;
+  white-space: nowrap;
+  min-width: 72px;
+  margin-right: 8px;
+}
+
+.itinerary-list__relation {
+  position: relative;
+  min-width: 24px;
+  margin-right: 8px;
+  align-self: stretch;
+}
+
+.itinerary-list__relation::before,
+.itinerary-list__relation::after {
+  content: '';
+  background: white;
+  position: absolute;
+}
+
+.itinerary-list__relation::before {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  top: calc(50% - 2px);
+  left: 0;
+}
+
+.itinerary-list__relation::after {
+  width: 2px;
+  height: 100%;
+  right: 0;
+}
+
+.itinerary-list__item:first-child .itinerary-list__relation::after {
+  height: calc(50% + 2px);
+  top: calc(50% - 2px);
+}
+
+.itinerary-list__item:last-child .itinerary-list__relation::after {
+  height: 50%;
+  top: 0;
+}
+
+.itinerary-list__detail {
+  margin: 8px 0;
+  text-align: left;
+  padding-left: 16px;
+}
+
+/* Event detail */
+
+.event-detail {
+  padding: 48px 0;
+  overflow: hidden;
+}
+
+.event-detail>img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  top: 0;
+  z-index: -1;
+}
+
+.event-detail__container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+}
+
+.event-detail__item {
+  width: calc(100% / 3);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  padding: 64px 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.event-detail__item:first-child {
+  background-image: url("../images/cards/left-card.png");
+}
+
+.event-detail__item:nth-child(2) {
+  background-image: url("../images/cards/center-card.png");
+}
+
+.event-detail__item:last-child {
+  background-image: url("../images/cards/right-card.png");
+}
+
+.event-detail__item-content {
+  max-width: 181px;
+  text-align: center;
+  position: relative;
+}
+
+.event-detail__item h4 {
+  color: #7E57C2;
+  margin-bottom: 8px;
+}
+
+.event-detail__item p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.event-detail__item img {
+  width: 100%;
+}
+
+.event-detail__item-content img {
+  max-width: 88px;
+  margin-bottom: 16px;
+}
+
+.event-detail__item:first-child .event-detail__butterfly,
+.event-detail__item:last-child .event-detail__butterfly {
+  position: absolute;
+  width: 38px;
+}
+
+.event-detail__item:first-child .event-detail__butterfly {
+  left: 100%;
+  top: 10%;
+}
+
+
+.event-detail__item:last-child .event-detail__butterfly {
+  transform: rotate(45deg);
+  bottom: 90%;
+  left: 10%;
+}
+
+/* Message */
+
+.main-message {
+  background-color: #B39DDC;
+  padding: 96px;
+}
+
+.main-message__container {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Attendance */
+
+.attendance {
+  overflow: hidden;
+}
+
+.attendance>img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  top: 0;
+  z-index: -1;
+}
+
+.attendance-container {
+  padding: 146px 0;
+  background-image: url(../images/decorations/watercolor.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  max-width: 423px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.attendance-container h4 {
+  font-weight: normal;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.attendance-container p {
+  margin-bottom: 8px;
+}
+
+.attendance-container button {
+  padding: 4px 16px;
+  border-radius: 4px;
+  margin: 16px 0;
+}
+
+/* Dedication */
+
+.dedication {
+  background-color: #D0C4E8;
+}
+
+.dedication-container {
+  max-width: 1040px;
+  padding: 8px 12px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#music-button {
+  --size: 64px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) / 2);
+  position: fixed;
+  bottom: 5%;
+  right: 3%;
+  z-index: 5;
+  background: transparent;
+  box-shadow: 0 0 12px rgba(0, 0, 0, .50);
+}
+
+#music-button img {
+  width: 100%;
+}

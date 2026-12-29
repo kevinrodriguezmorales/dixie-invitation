@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/styles/fonts.css">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/invitation.css">
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+
+      /* La página anterior se desvanece */
+      ::view-transition-old(root) {
+        animation: salir 1s ease-in both;
+      }
+
+      /* La nueva página aparece acercándose */
+      ::view-transition-new(root) {
+        animation: entrar 1s ease-out both;
+      }
+
+      @keyframes salir {
+        to {
+          opacity: 0;
+        }
+      }
+
+      @keyframes entrar {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main-background z-index-0">
+      <img src="assets/images/backgrounds/floral-arch-center.png" class="z-index-1 main-background__image"
+        alt="floral-arch">
+      <div class="main-background__lights-bottom z-index-2">
+        <img src="assets/images/decorations/golden-lights.gif">
+        <img src="assets/images/decorations/golden-lights.gif">
+      </div>
+      <div class="main-background__lights-top z-index-2">
+        <img src="assets/images/decorations/golden-lights.gif">
+        <img src="assets/images/decorations/golden-lights.gif">
+      </div>
+      <div class="main-background__blur position-relative z-index-2"></div>
+      <div class="main-background__butterflies z-index-2">
+        <img src="assets/images/decorations/golden-butterfly.gif">
+        <img src="assets/images/decorations/golden-butterfly.gif">
+        <img src="assets/images/decorations/golden-butterfly.gif">
+        <img src="assets/images/decorations/golden-butterfly.gif">
+        <img src="assets/images/decorations/golden-butterfly.gif">
+      </div>
+      <div class="main-background__navigation position-relative z-index-3"></div>
+    </div>
+
+    <section class="main position-relative">
+      <div class="main-photo">
+        <img src="assets/images/photos/dixie.png">
+        <div class="main-photo__presentation">
+          <p class="font-amoresa">Dixie Lairet</p>
+          <p class="font-tan-pearl">XV AÑOS</p>
+        </div>
+        <div class="main-photo__butterfly">
+          <img src="assets/images/decorations/butterfly.gif">
+        </div>
+      </div>
+    </section>
+
+    <section class="invitation position-relative z-index-1">
+      <div class="invitation-message position-relative">
+        <img src="assets/images/decorations/parchment.png">
+        <div class="invitation-message__content">
+          <p>Con la bendición de Dios y el amor de</p>
+          <p class="font-amoresa">Mi familia</p>
+          <p>Quiero invitarlos a compartir conmigo la alegría de mis</p>
+          <p class="font-amoresa">Quince años</p>
+        </div>
+      </div>
+      <div class="invitation-date">
+        <div class="invitation-date__upper">
+          <div class="invitation-date__day">
+            <span>SÁBADO</span>
+          </div>
+          <div class="invitation-date__number position-relative">
+            <span>16</span>
+            <img class="invitation-date__number-butterfly" src="assets/images/decorations/butterfly.gif">
+            <img class="invitation-date__number-glimmers" src="assets/images/decorations/glimmers.png">
+          </div>
+          <div class="invitation-date__month">
+            <span class="font-amoresa">Enero</span>
+          </div>
+        </div>
+        <div class="invitation-date__message">
+          <p>La cuenta regresiva para un día lleno de magia ha comenzado…</p>
+        </div>
+        <div class="invitation-date__call">
+          <span>¡Llegó el día!</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="hour-place position-relative z-index-1">
+      <div class="main-background__blur position-relative z-index-2"></div>
+      <div class="hour-place__container position-relative z-index-3">
+        <div class="hour-place__content">
+          <span class="font-amoresa">Hora y Lugar</span>
+          <span>20:00 hrs</span>
+          <span>Casa Hermosa</span>
+          <button type="button">Ver mapa</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="itinerary position-relative">
+      <div class="itinerary-content">
+        <h3 class="font-amoresa">Itinerario</h3>
+        <div class="itinerary-list">
+          <div class="itinerary-list__item">
+            <div class="itinerary-list__icon">
+              <img src="assets/icons/reception.png">
+            </div>
+            <div class="itinerary-list__hour">
+              <span>20:00 hrs</span>
+            </div>
+            <div class="itinerary-list__relation"></div>
+            <div class="itinerary-list__detail">
+              <span>Recepción de invitados</span>
+            </div>
+          </div>
+          <div class="itinerary-list__item">
+            <div class="itinerary-list__icon">
+              <img src="assets/icons/dress.png">
+            </div>
+            <div class="itinerary-list__hour">
+              <span>20:30 hrs</span>
+            </div>
+            <div class="itinerary-list__relation"></div>
+            <div class="itinerary-list__detail">
+              <span>Ingreso de la quinceañera</span>
+              <span>Vals - Brindis</span>
+            </div>
+          </div>
+          <div class="itinerary-list__item">
+            <div class="itinerary-list__icon">
+              <img src="assets/icons/dinner.png">
+            </div>
+            <div class="itinerary-list__hour">
+              <span>21:30 hrs</span>
+            </div>
+            <div class="itinerary-list__relation"></div>
+            <div class="itinerary-list__detail">
+              <span>Cena</span>
+            </div>
+          </div>
+          <div class="itinerary-list__item">
+            <div class="itinerary-list__icon">
+              <img src="assets/icons/party.png">
+            </div>
+            <div class="itinerary-list__hour">
+              <span>23:00 hrs</span>
+            </div>
+            <div class="itinerary-list__relation"></div>
+            <div class="itinerary-list__detail">
+              <span>Inicia baile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="event-detail position-relative z-index-1">
+      <img src="assets/images/backgrounds/forest-mushrooms-center.png">
+      <div class="main-background__blur position-relative z-index-1"></div>
+      <div class="event-detail__container position-relative z-index-2">
+        <div class="event-detail__item">
+          <div class="event-detail__item-content">
+            <img class="event-detail__butterfly" src="assets/images/decorations/butterfly.gif">
+            <h4 class="font-amoresa">Lluvia de sobres</h4>
+            <p>Tu presencia es el regalo más especial para mí. Si deseas tener un detalle adicional, contaremos con
+              lluvia de sobres.</p>
+          </div>
+        </div>
+        <div class="event-detail__item">
+          <div class="event-detail__item-content">
+            <h4 class="font-amoresa">Niños bienvenidos</h4>
+            <p>Los niños son bienvenidos en la celebración con la supervisión de un adulto.</p>
+          </div>
+        </div>
+        <div class="event-detail__item">
+          <div class="event-detail__item-content">
+            <img class="event-detail__butterfly" src="assets/images/decorations/butterfly.gif">
+            <h4 class="font-amoresa">Código de vestimenta</h4>
+            <p>Sport elegante</p>
+            <img src="assets/images/decorations/dress-code.png">
+            <p>Reservamos el color lila para la quinceañera.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-message position-relative">
+      <div class="main-message__container">
+        <p>“Desde el primer instante en que llegó a nuestras vidas, supimos que sería una historia llena de amor… hoy,
+          15 años después, celebramos la dulzura de su esencia, sus sueños y la alegría que regala a todos quienes la
+          rodean.”</p>
+      </div>
+    </section>
+
+    <section class="attendance position-relative position-relative z-index-1">
+      <img src="assets/images/backgrounds/forest-mushrooms.png">
+      <div class="main-background__blur position-relative z-index-1"></div>
+      <div class="attendance-container position-relative z-index-2">
+        <h4 class="font-amoresa">Confirmar asistencia</h4>
+        <p>Por favor, confirma tu asistencia antes del 10 de enero de 2026.</p>
+        <button type="button">Confirmar aquí</button>
+        <p>¡Esperamos verlos y celebrar juntos!</p>
+      </div>
+    </section>
+
+    <section class="dedication position-relative">
+      <div class="dedication-container">
+        <p>Desarrollado con cariño y estima para DIXIE LAIRET AVILA MORALES.</p>
+      </div>
+    </section>
+
+    <script src="assets/scripts/script.js"></script>
+
+    <audio id="music" src="assets/audio/videoplayback.m4a" loop></audio>
+
+    <button id="music-button" type="button">
+      <img id="icono-musica" src="assets/icons/play.png" alt="play">
+    </button>
+
+    <script>
+      const musica = document.getElementById("music");
+      const boton = document.getElementById("music-button");
+      const icono = document.getElementById("icono-musica");
+
+      musica.volume = 0.5;
+
+      // Mantiene el texto del botón sincronizado con el audio.
+      musica.addEventListener("play", () => {
+        icono.src = "assets/icons/pause.png";
+        boton.setAttribute("aria-label", "Pausar música");
+      });
+
+      musica.addEventListener("pause", () => {
+        icono.src = "assets/icons/play.png";
+        boton.setAttribute("aria-label", "Reproducir música");
+      });
+
+      boton.addEventListener("click", () => {
+        if (musica.paused) {
+          musica.play().catch(() => {
+            console.log("No se pudo reproducir el audio.");
+          });
+        } else {
+          musica.pause();
+        }
+      });
+
+      // Intenta iniciar automáticamente.
+      musica.play().catch(() => {
+        console.log("La reproducción automática fue bloqueada.");
+      });
+    </script>
+  </body>
+
+</html>
